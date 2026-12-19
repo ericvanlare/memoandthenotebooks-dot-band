@@ -17,7 +17,7 @@ Posters must already be compressed as `_web.jpg` files in `assets/posters/`. If 
 
 The homepage shows only the **4 most recent** posters in the "UPCOMING & RECENT SHOWS" section.
 
-- Update the 4 `<img>` tags in the grid to show the 4 newest posters (newest first).
+- Show the 4 newest posters in the grid (newest first). Use the square poster wrappers below where applicable.
 - Update the `onclick="openPosterLightbox(N)"` indices to be 0–3.
 - Update the `const posters = [...]` JS array to match those same 4 posters.
 - Update the "VIEW ALL (N) →" link count to reflect the total number of shows.
@@ -36,18 +36,34 @@ This page lists **all** posters in reverse chronological order.
 - Re-index **all** `onclick="openLightbox(N)"` values sequentially from 0.
 - Add the new posters to the top of the `const posters = [...]` JS array.
 
-### Special case: square posters
+### Square and nearly square posters on both pages
 
-If a poster has a non-standard aspect ratio (e.g., the December 11, 2025 poster), wrap it in a black background div:
+Keep the full poster visible with `object-contain`. Use these wrappers for other nonstandard aspect ratios too.
+
+- In `shows.html`, replace the grid image with the appropriate wrapper below and keep the date caption.
+- In `index.html`, use the same wrapper with `openPosterLightbox(N)` and omit `shadow-lg mb-2`.
+
+For **light artwork** (December 5, 2026), use the same `_web.jpg` for the background and foreground. Blur only the decorative span.
+
+```html
+<div class="relative overflow-hidden bg-white cursor-pointer hover:opacity-80 transition-opacity shadow-lg mb-2" style="aspect-ratio: 0.77;" onclick="openLightbox(N)">
+  <span aria-hidden="true" class="absolute pointer-events-none" style="inset: -24px; background: url('assets/posters/poster-YYYY-MM-DD_web.jpg') center / cover; filter: blur(20px); opacity: 0.8;"></span>
+  <img src="assets/posters/poster-YYYY-MM-DD_web.jpg" alt="Show Month DD, YYYY" class="relative w-full h-full object-contain" />
+</div>
+```
+
+For **dark artwork** (August 1, 2026), keep the solid black background.
+
 ```html
 <div class="bg-black cursor-pointer hover:opacity-80 transition-opacity shadow-lg mb-2" style="aspect-ratio: 0.77;" onclick="openLightbox(N)">
-  <img src="assets/posters/poster-YYYY-MM-DD_web.jpg" alt="..." class="w-full h-full object-contain" />
+  <img src="assets/posters/poster-YYYY-MM-DD_web.jpg" alt="Show Month DD, YYYY" class="w-full h-full object-contain" />
 </div>
 ```
 
 ## Checklist
 
 - [ ] Poster `_web.jpg` file exists in `assets/posters/`
+- [ ] Check each square poster wherever it appears. The full image stays sharp, with a blurred background for light artwork and black for dark artwork.
 - [ ] index.html: 4 most recent posters in grid
 - [ ] index.html: JS `posters` array updated
 - [ ] index.html: "VIEW ALL (N)" count updated
